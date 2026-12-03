@@ -978,3 +978,33 @@ button[role="menuitemcheckbox"] [class*="Checkbox"] {
 
 /* 20d. The sticky bars keep their own dark-green glass (section 18),
    now that nothing colourful sits underneath them. */
+
+
+/* =========================================================
+   21. BLACK BAND (round 5)
+   After section 20 the cover-art colour is gone, but a solid black
+   band remains at the top of playlist/mix pages and sticks there
+   while you scroll. It is a decorative layer: an EMPTY element with
+   nothing inside it. So instead of guessing its class name, target
+   any empty block element in the main view and strip its paint.
+   ========================================================= */
+
+.Root__main-view .main-view-container div:empty:not([class*="mage" i]):not([class*="cover" i]):not([class*="progress" i]):not([class*="heck" i]):not([class*="adio" i]),
+.Root__main-view .main-view-container div:empty:not([class*="mage" i]):not([class*="cover" i]):not([class*="progress" i]):not([class*="heck" i]):not([class*="adio" i])::before,
+.Root__main-view .main-view-container div:empty:not([class*="mage" i]):not([class*="cover" i]):not([class*="progress" i]):not([class*="heck" i]):not([class*="adio" i])::after,
+.Root__main-view .main-view-container [aria-hidden="true"]:not(svg):not(path):not(img):not(span):not(button):not(i),
+.Root__main-view .main-view-container [aria-hidden="true"]:not(svg):not(path):not(img):not(span):not(button):not(i)::before,
+.Root__main-view .main-view-container [aria-hidden="true"]:not(svg):not(path):not(img):not(span):not(button):not(i)::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Decorative canvases (noise / colour wash) are never needed here. */
+.Root__main-view .main-view-container canvas {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
