@@ -4,6 +4,12 @@ All notable changes to Windows Liquid Glass Theme are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-04
+
+### Fixed
+- Removed the persistent black band on Spotify playlist and mix pages.
+- Preserved the cover-art tint correction and existing Misty Forest styling across the tested pages.
+
 ## [1.1.1] - 2026-12-03
 
 ### Fixed
