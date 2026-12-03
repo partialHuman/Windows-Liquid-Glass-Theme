@@ -913,3 +913,68 @@ button[role="menuitemcheckbox"] [class*="Checkbox"] {
         transform: none !important;
     }
 }
+
+
+/* =========================================================
+   20. COVER-ART COLOUR BAND (round 4)
+   Spotify tints a band at the top of the page (purple on Home,
+   red on Discover Weekly, magenta on The Weeknd Radio, ...) with
+   a colour taken from the cover art, and keeps it stuck to the top
+   while you scroll. It is opaque, so it also turned the sticky
+   bars near-black.
+
+   Earlier rules matched class names. This one attacks how the
+   colour is applied: Spotify sets its surface colour variables on
+   an element with inline style, so we re-assert our own values on
+   EVERY element in the main view (an !important rule beats inline).
+   ========================================================= */
+
+/* 20a. Re-assert our surface colours everywhere in the main view and
+   the right sidebar, so no page-specific tint can win. */
+.Root__main-view,
+.Root__main-view *,
+.Root__right-sidebar,
+.Root__right-sidebar * {
+    --background-base: transparent !important;
+    --background-highlight: rgba(210, 255, 235, 0.10) !important;
+    --background-press: rgba(210, 255, 235, 0.15) !important;
+    --background-elevated-base: rgba(14, 42, 35, 0.84) !important;
+    --background-elevated-highlight: rgba(210, 255, 235, 0.14) !important;
+    --background-elevated-press: rgba(210, 255, 235, 0.18) !important;
+    --background-tinted-base: rgba(200, 245, 225, 0.10) !important;
+    --background-tinted-highlight: rgba(200, 245, 225, 0.17) !important;
+    --background-tinted-press: rgba(200, 245, 225, 0.22) !important;
+    --background-color: transparent !important;
+    --background-noise: none !important;
+    --entity-color: transparent !important;
+    --header-color: transparent !important;
+}
+
+/* 20b. Class names that usually carry a tint or fade (not "background",
+   which section 16 already handles). Buttons and images are left alone. */
+.Root__main-view [class*="olor" i]:not(button):not(img):not(svg):not(path):not([class*="main-card"]),
+.Root__main-view [class*="radient" i]:not(button):not(img):not(svg):not(path),
+.Root__main-view [class*="scrim" i]:not(button):not(img),
+.Root__main-view [class*="noise" i]:not(button):not(img),
+.Root__main-view [class*="tint" i]:not(button):not(img):not([class*="main-card"]):not([class*="tinted"]),
+.Root__main-view .main-topBar-overlay,
+.Root__main-view .main-entityHeader-overlay {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* 20c. Any block-level element in the main view whose colour is set
+   inline (this is how the band follows the cover art). Cards, rows,
+   chips, cover art and the sticky bars are excluded so they keep their
+   own styling. */
+.Root__main-view div[style*="background-color"]:not([class*="card" i]):not([class*="mage" i]):not([class*="over" i]):not([class*="rackList" i]):not([class*="hip" i]):not([class*="ile" i]):not([class*="progress" i]):not(.main-topBar-background),
+.Root__main-view section[style*="background-color"],
+.Root__main-view div[style*="background-color"]:not([class*="card" i]):not([class*="mage" i]):not([class*="over" i]):not([class*="rackList" i]):not([class*="hip" i]):not([class*="ile" i]):not([class*="progress" i]):not(.main-topBar-background)::before,
+.Root__main-view div[style*="background-color"]:not([class*="card" i]):not([class*="mage" i]):not([class*="over" i]):not([class*="rackList" i]):not([class*="hip" i]):not([class*="ile" i]):not([class*="progress" i]):not(.main-topBar-background)::after {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* 20d. The sticky bars keep their own dark-green glass (section 18),
+   now that nothing colourful sits underneath them. */
