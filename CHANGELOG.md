@@ -4,6 +4,13 @@ All notable changes to Windows Liquid Glass Theme are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-03
+
+### Fixed
+- Neutralized the persistent cover-art colour band in Spotify's main view.
+- Prevented cover-art-derived background tints from overriding the Misty Forest surface styling.
+- Preserved the existing dark-green glass treatment for sticky navigation and page headers.
+
 ## [1.1.0] - 2026-11-24
 
 ### Added
