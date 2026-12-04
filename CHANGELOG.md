@@ -4,6 +4,13 @@ All notable changes to Windows Liquid Glass Theme are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-05
+
+### Fixed
+- Restored visibility of the Spotify search dropdown by removing top-bar overflow clipping.
+- Improved search dropdown layering and dark-green glass styling.
+- Added hover feedback for search result rows.
+
 ## [1.1.2] - 2026-12-04
 
 ### Fixed
