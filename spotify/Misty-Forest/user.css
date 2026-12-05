@@ -1051,3 +1051,13 @@ button[role="menuitemcheckbox"] [class*="Checkbox"] {
     background: var(--glass-hover) !important;
     border-radius: 12px !important;
 }
+
+/* 22b. Gap between the search bar and its dropdown. The menu was flush
+   against the bar, so the two borders merged and looked overlapped.
+   Push it down 10px, keep it slightly inset, and slim the scrollbar. */
+:is(.Root__globalNav, .main-globalNav-globalNav, .main-globalNav-container)
+:is([role="listbox"], [role="dialog"], [class*="earchDropdown" i], [class*="earch-dropdown" i]) {
+    margin-top: 10px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(200, 245, 225, 0.35) transparent !important;
+}
