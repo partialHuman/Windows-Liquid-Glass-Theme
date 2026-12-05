@@ -4,6 +4,16 @@ All notable changes to Windows Liquid Glass Theme are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-06
+
+### Improved
+- Added 10px spacing between the Spotify search bar and its dropdown.
+- Refined the search dropdown scrollbar with a thinner width and softer translucent styling.
+
+### Verified
+- Confirmed recent searches and live search results work correctly.
+- Verified dropdown spacing and scrollbar appearance in Spotify.
+
 ## [1.1.3] - 2026-12-05
 
 ### Fixed
